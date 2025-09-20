@@ -76,7 +76,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     } catch (error) {
       if (process.env.NODE_ENV === 'development') {
         dbg('Sign up not available without Firebase configuration');
-        throw new Error('Authentication not available in development mode');
+        throw new Error('Authentication not available');
       }
       err('Error signing up:', error);
       throw error;
@@ -90,7 +90,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     } catch (error) {
       if (process.env.NODE_ENV === 'development') {
         dbg('Sign in not available without Firebase configuration');
-        throw new Error('Authentication not available in development mode');
+        throw new Error('Authentication not available');
       }
       err('Error signing in:', error);
       const translatedError: AuthError = new Error(
