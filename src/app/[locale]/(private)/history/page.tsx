@@ -68,6 +68,7 @@ export default async function HistoryPage({ params }: Props) {
         </section>
       );
     }
+
     return (
       <section className='history-wrapper'>
         <Suspense

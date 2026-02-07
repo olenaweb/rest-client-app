@@ -38,6 +38,7 @@ export async function addHistoryLogAction(logData: HttpRequestLog): Promise<AddL
 
 export async function getHistoryByUserAction(userId: string): Promise<GetLogsResult> {
   try {
+    console.log('"getHistoryByUserAction"', userId);
     const gettingLogs = query(
       collection(db, 'history'),
       where('userId', '==', userId),

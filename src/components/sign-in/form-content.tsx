@@ -88,22 +88,16 @@ const FormContent: React.FC<PropsSign> = ({ onSignIn, onSignUp }) => {
   const confirmPasswordValue = watch('confirmPassword');
 
   useEffect(() => {
-    if (needsConfirmPassword && passwordValue) {
+    if (!needsConfirmPassword) return;
+
+    if (passwordValue) {
       trigger('password');
     }
-  }, [passwordValue, needsConfirmPassword, trigger]);
 
-  useEffect(() => {
-    if (needsConfirmPassword && confirmPasswordValue && passwordValue) {
+    if (confirmPasswordValue && confirmPasswordValue.length > 0) {
       trigger('confirmPassword');
     }
-  }, [passwordValue, needsConfirmPassword, trigger, confirmPasswordValue]);
-
-  useEffect(() => {
-    if (needsConfirmPassword && confirmPasswordValue && confirmPasswordValue.length > 0) {
-      trigger('confirmPassword');
-    }
-  }, [confirmPasswordValue, needsConfirmPassword, trigger]);
+  }, [passwordValue, confirmPasswordValue, needsConfirmPassword, trigger]);
 
   const onSubmit: SubmitHandler<FormDataInput> = async (data) => {
     try {
